@@ -1,0 +1,34 @@
+name: Test v-prefixed version with custom bindir
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd" # v6.0.2
+      - name: Prepare bindir
+        run: echo "BINDIR=$RUNNER_TEMP/custom-flux-bin" >> "$GITHUB_ENV"
+      - id: action
+        uses: .
+        with:
+          version: v2.4.0
+          bindir: ${{ env.BINDIR }}
+      - name: Assert binary installed into bindir
+        run: |
+          echo "bindir: $BINDIR"
+          ls -la "$BINDIR" || true
+          if [ ! -x "$BINDIR/flux" ]; then
+            echo "FAIL: $BINDIR/flux not found or not executable"
+            exit 1
+          fi
+          OUT="$("$BINDIR/flux" -v)"
+          echo "actual: $OUT"
+          if ! echo "$OUT" | grep -q "2.4.0"; then
+            echo "FAIL: expected version 2.4.0"
+            exit 1
+          fi
+          if [ "$(command -v flux)" != "$BINDIR/flux" ]; then
+            echo "FAIL: flux on PATH is $(command -v flux), expected $BINDIR/flux"
+            exit 1
+          fi
+          echo "PASS"

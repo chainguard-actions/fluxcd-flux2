@@ -1,0 +1,32 @@
+name: Test explicit version install
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd" # v6.0.2
+      - id: action
+        uses: .
+        with:
+          version: 2.4.0
+      - name: Assert flux installed with requested version
+        run: |
+          which flux || { echo "FAIL: flux not on PATH"; exit 1; }
+          OUT="$(flux -v)"
+          echo "actual: $OUT"
+          if ! echo "$OUT" | grep -q "2.4.0"; then
+            echo "FAIL: expected version 2.4.0"
+            exit 1
+          fi
+          echo "PASS"
+      - name: Assert plugin-dir output is empty without plugins
+        env:
+          ACTUAL: ${{ steps.action.outputs.plugin-dir }}
+        run: |
+          echo "actual: '$ACTUAL'"
+          if [ -n "$ACTUAL" ]; then
+            echo "FAIL: expected empty plugin-dir"
+            exit 1
+          fi
+          echo "PASS"

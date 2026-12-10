@@ -1,0 +1,22 @@
+name: Test deprecated arch input is accepted
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          version: 2.0.0
+          arch: amd64
+      - name: Assert flux 2.0.0 installed
+        run: |
+          OUT="$(flux -v)"
+          echo "flux -v: $OUT"
+          if [ "$OUT" != "flux version 2.0.0" ]; then
+            echo "FAIL: expected 'flux version 2.0.0'"
+            exit 1
+          fi
+          echo "PASS"

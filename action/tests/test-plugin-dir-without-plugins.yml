@@ -1,0 +1,39 @@
+name: Test plugin-dir is ignored when no plugins are requested
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          version: 2.0.0
+          plugin-dir: ${{ runner.temp }}/flux-plugins-unused
+      - name: Assert flux installed and plugin-dir not used
+        env:
+          PLUGIN_DIR_OUT: ${{ steps.action.outputs.plugin-dir }}
+          PDIR: ${{ runner.temp }}/flux-plugins-unused
+        run: |
+          OUT="$(flux -v)"
+          echo "flux -v: $OUT"
+          if [ "$OUT" != "flux version 2.0.0" ]; then
+            echo "FAIL: expected 'flux version 2.0.0'"
+            exit 1
+          fi
+          echo "plugin-dir output: '$PLUGIN_DIR_OUT'"
+          if [ -n "$PLUGIN_DIR_OUT" ]; then
+            echo "FAIL: plugin-dir output should be empty without plugins"
+            exit 1
+          fi
+          if [ -d "$PDIR" ]; then
+            echo "FAIL: plugin dir should not be created without plugins"
+            exit 1
+          fi
+          echo "FLUXCD_PLUGINS: '${FLUXCD_PLUGINS:-}'"
+          if [ -n "${FLUXCD_PLUGINS:-}" ]; then
+            echo "FAIL: FLUXCD_PLUGINS should not be exported without plugins"
+            exit 1
+          fi
+          echo "PASS"

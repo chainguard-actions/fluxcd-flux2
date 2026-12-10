@@ -1,0 +1,28 @@
+name: Test token input resolves latest version via API
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          token: ${{ github.token }}
+          bindir: ${{ runner.temp }}/flux-token-bin
+      - name: Assert flux installed into bindir and on PATH
+        env:
+          BINDIR: ${{ runner.temp }}/flux-token-bin
+        run: |
+          if [ ! -x "$BINDIR/flux" ]; then
+            echo "FAIL: flux binary not found in $BINDIR"
+            exit 1
+          fi
+          OUT="$(flux -v)"
+          echo "flux -v: $OUT"
+          if ! echo "$OUT" | grep -qE 'flux version [0-9]+\.[0-9]+\.[0-9]+'; then
+            echo "FAIL: unexpected flux -v output"
+            exit 1
+          fi
+          echo "PASS"
