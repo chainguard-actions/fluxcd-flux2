@@ -9,9 +9,9 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | Version | Tag | Upstream commit | Hardening report |
 |---------|-----|-----------------|------------------|
 | action/v2.8.3 | [`action/v2.8.3`](https://github.com/chainguard-actions/fluxcd-flux2/tree/action/v2.8.3) | — | — |
-| v2.10.0 | [`v2.10.0`](https://github.com/chainguard-actions/fluxcd-flux2/tree/v2.10.0) | [`3fa784e`](https://github.com/fluxcd/flux2/commit/3fa784edd773d56630bb9f62645e08f70c2cff0a) | [`action`](https://github.com/chainguard-actions/fluxcd-flux2/blob/v2.10.0/action/HARDENING.md) |
+| v2.10.0 | [`v2.10.0`](https://github.com/chainguard-actions/fluxcd-flux2/tree/v2.10.0) | — | [`action`](https://github.com/chainguard-actions/fluxcd-flux2/blob/v2.10.0/action/HARDENING.md) |
 | v2.10.1 | [`v2.10.1`](https://github.com/chainguard-actions/fluxcd-flux2/tree/v2.10.1) | — | [`action`](https://github.com/chainguard-actions/fluxcd-flux2/blob/v2.10.1/action/HARDENING.md) |
-| v2.10.2 | [`v2.10.2`](https://github.com/chainguard-actions/fluxcd-flux2/tree/v2.10.2) | — | [`action`](https://github.com/chainguard-actions/fluxcd-flux2/blob/v2.10.2/action/HARDENING.md) |
+| v2.10.2 | [`v2.10.2`](https://github.com/chainguard-actions/fluxcd-flux2/tree/v2.10.2) | [`efb8df6`](https://github.com/fluxcd/flux2/commit/efb8df68d7ecc2ad693d86f8472d27f6b65236ac) | [`action`](https://github.com/chainguard-actions/fluxcd-flux2/blob/v2.10.2/action/HARDENING.md) |
 | v2.8.3 | [`v2.8.3`](https://github.com/chainguard-actions/fluxcd-flux2/tree/v2.8.3) | — | — |
 
 ## Privacy
